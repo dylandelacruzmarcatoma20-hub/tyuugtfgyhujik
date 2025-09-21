@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flores para Dani</title>
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    background: radial-gradient(circle at 10% 10%, #071122 0%, #0b1a2a 40%, #071018 100%);
+    font-family: Arial, Helvetica, sans-serif;
+    color:#fff;
+    overflow:hidden;
+  }
+
+  /* Texto principal */
+  .texto{
+    position:absolute;
+    top:32px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    z-index:6;
+    pointer-events:none;
+  }
+  #mensaje {
+    font-size:28px;
+    color:#ffd166;
+    text-shadow:0 4px 20px rgba(0,0,0,0.6);
+    display:inline-block;
+  }
+  .cursor {
+    display:inline-block;
+    width:10px;
+    height:22px;
+    background:#ffd166;
+    margin-left:6px;
+    vertical-align:middle;
+    animation: blink 0.8s steps(1) infinite;
+    border-radius:3px;
+  }
+  @keyframes blink{50%{opacity:0}}
+
+  /* Texto secundario */
+  .subtexto{
+    position:absolute;
+    bottom:28px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:22px;
+    color:#ffd166;
+    text-shadow:0 3px 14px rgba(0,0,0,0.6);
+    z-index:6;
+    pointer-events:none;
+  }
+
+  /* estrellas fondo */
+  .star {
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:rgba(255,255,255,0.9);
+    border-radius:50%;
+    z-index:0;
+    filter:drop-shadow(0 0 6px rgba(255,255,255,0.08));
+    opacity:.7;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle { 0%{opacity:.2}50%{opacity:1}100%{opacity:.2} }
+
+  /* Animación flotar */
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Contenedor de flores */
+  .bouquet{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    gap:80px;
+    z-index:3;
+  }
+
+  /* Flor */
+  .flower{
+    position:relative;
+    width:90px;
+    height:150px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* Pétalos */
+  .petal{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:36px;
+    height:56px;
+    background: radial-gradient(circle, #ffeb3b 0%, #f4bf1a 70%);
+    border-radius:50%;
+    transform-origin:50% 100%;
+    box-shadow:0 4px 8px rgba(0,0,0,0.15);
+  }
+  .p1 { transform: translate(-50%,-50%) rotate(0deg) translateY(-32px); }
+  .p2 { transform: translate(-50%,-50%) rotate(60deg) translateY(-32px); }
+  .p3 { transform: translate(-50%,-50%) rotate(120deg) translateY(-32px); }
+  .p4 { transform: translate(-50%,-50%) rotate(180deg) translateY(-32px); }
+  .p5 { transform: translate(-50%,-50%) rotate(240deg) translateY(-32px); }
+  .p6 { transform: translate(-50%,-50%) rotate(300deg) translateY(-32px); }
+
+  /* Centro */
+  .center{
+    position:absolute;
+    width:38px;
+    height:38px;
+    left:50%;
+    top:72%;
+    transform:translate(-50%,-50%);
+    background: radial-gradient(circle at 30% 30%, #8a5b2d 0%, #5b3b20 60%, #402715 100%);
+    border-radius:50%;
+    z-index:6;
+    box-shadow: inset -4px -6px 10px rgba(0,0,0,0.35);
+  }
+
+  /* Tallo */
+  .stem{
+    position:absolute;
+    top:183px;
+    left:50%;
+    width:8px;
+    height:100px;
+    background: linear-gradient(to bottom, #2e7d32, #1b5e20);
+    transform:translateX(-50%);
+    border-radius:4px;
+    z-index:1;
+  }
+
+  /* Hojas */
+  .leaf{
+    position:absolute;
+    width:40px;
+    height:22px;
+    background: linear-gradient(90deg,#168a39,#2fa457);
+    border-radius:40px 40px 40px 6px;
+    z-index:1;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+  }
+  .leaf.left{
+    left:-5px; 
+    top:210px;
+    transform: rotate(-28deg);
+  }
+  .leaf.right{
+    right:-5px; 
+    top:240px;
+    transform: rotate(28deg);
+  }
+
+  /* corazones subiendo */
+  .heart{
+    position:fixed;
+    bottom:6px;
+    font-size:24px;
+    color:#ff2d55;
+    z-index:5;
+    pointer-events:none;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+    animation: heartUp 4500ms linear forwards;
+  }
+  @keyframes heartUp {
+    0% { transform: translateY(0) scale(0.9); opacity:1; }
+    80% { opacity:0.6; }
+    100% { transform: translateY(-100vh) scale(1.3); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Texto principal -->
+  <div class="texto">
+    <div id="mensaje"><span id="typed"></span><span class="cursor" id="cursor"></span></div>
+  </div>
+
+  <!-- Texto secundario -->
+  <div class="subtexto">🌻para dani perro🌻</div>
+
+  <!-- Flores -->
+  <div class="bouquet">
+    <div class="flower">
+      <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+      <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+      <div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+    <div class="flower">
+      <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+      <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+      <div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+    <div class="flower">
+      <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+      <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+      <div class="center"></div>
+      <div class="stem"></div>
+      <div class="leaf left"></div><div class="leaf right"></div>
+    </div>
+  </div>
+
+<script>
+  // --- Texto letra por letra ---
+  const texto = "te quiero mucho niña lindaaaa<33";
+  const typedEl = document.getElementById('typed');
+  const cursorEl = document.getElementById('cursor');
+  let idx = 0;
+
+  function typeOnce(){
+    if (idx < texto.length){
+      typedEl.textContent += texto.charAt(idx);
+      idx++;
+      const delay = 40 + Math.random()*60;
+      setTimeout(typeOnce, delay);
+    } else {
+      cursorEl.style.display = 'none';
+    }
+  }
+  setTimeout(typeOnce, 300);
+
+  // --- Estrellas ---
+  const starsCount = 70;
+  for (let i=0;i<starsCount;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*70 + 'vh';
+    s.style.opacity = (0.12 + Math.random()*0.9);
+    s.style.animationDuration = (2 + Math.random()*3) + 's';
+    s.style.transform = `scale(${0.6 + Math.random()*1.6})`;
+    document.body.appendChild(s);
+  }
+
+  // --- Corazones ---
+  function crearCorazon(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerText = '❤';
+    const margin = 30;
+    const x = margin + Math.random()*(window.innerWidth - margin*2);
+    h.style.left = x + 'px';
+    h.style.transform = `translateY(0) rotate(${(Math.random()*40-20)}deg)`;
+    document.body.appendChild(h);
+    setTimeout(()=> h.remove(), 4600);
+  }
+  setInterval(crearCorazon, 700 + Math.random()*600);
+</script>
+</body>
+</html>
